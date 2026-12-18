@@ -1,0 +1,39 @@
+name rtm_void_aberration
+lanes 16
+ticks 32
+field 0 focus_x
+field 1 focus_y
+field 2 focus_z
+field 3 gamma_void
+field 4 gamma_bg
+field 5 gamma_sum
+field 6 focus
+field 7 sharpness
+field 8 delay_skull
+field 9 delay_salt
+field 10 delay_salt2
+field 11 coherence
+field 12 phase_error
+field 13 scatter_energy
+field 14 rtm_ticks
+field 15 locked
+matrix
+1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 1 -1 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 1 -1 1 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 1 0 2 1 0 1 0 0 0 0
+0 0 0 0 0 0 1 1 2 1 0 1 0 0 0 0
+0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 -1 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0
+0 0 0 0 0 0 0 0 2 1 0 1 0 0 0 0
+0 0 0 0 0 0 0 0 -2 -1 -1 -1 0 0 0 0
+0 0 0 0 0 0 1 0 2 1 0 1 0 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+extra 0
+init
+2 5 6 180 220 400 120 40 17 9 13 210 46 88 0 1

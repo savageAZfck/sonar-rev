@@ -1,0 +1,17 @@
+vector 0
+st.sensor_0 12
+st.sensor_1 -5
+st.sensor_2 7
+st.sensor_3 -3
+st.depth_band 13
+st.void_contrast 16
+st.tumor_contrast 4
+st.delay_skull 120
+st.delay_salt 8
+st.focus 2
+st.phase_coh 18
+st.impedance 9
+st.label_proprietary 60
+st.label_clinical 14
+st.release_flag 80
+st.stability_margin 1

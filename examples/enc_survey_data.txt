@@ -1,0 +1,39 @@
+name enc_survey
+lanes 16
+ticks 8
+field 0 sensor_0
+field 1 sensor_1
+field 2 sensor_2
+field 3 sensor_3
+field 4 depth_band
+field 5 void_contrast
+field 6 tumor_contrast
+field 7 delay_skull
+field 8 delay_salt
+field 9 focus
+field 10 phase_coh
+field 11 impedance
+field 12 label_proprietary
+field 13 label_clinical
+field 14 release_flag
+field 15 stability_margin
+matrix
+1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0
+1 0 -1 0 0 0 0 0 0 1 0 0 0 0 0 0
+0 1 0 -1 0 0 0 0 0 0 1 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+extra 0
+init
+12 -5 7 -3 13 16 4 120 8 2 18 9 60 14 80 1

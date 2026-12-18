@@ -1,0 +1,17 @@
+vector 0
+st.focus_x 2
+st.focus_y 5
+st.focus_z 6
+st.gamma_void 180
+st.gamma_bg 220
+st.gamma_sum 400
+st.focus 120
+st.sharpness 40
+st.delay_skull 17
+st.delay_salt 9
+st.delay_salt2 13
+st.coherence 210
+st.phase_error 46
+st.scatter_energy 88
+st.rtm_ticks 0
+st.locked 1
