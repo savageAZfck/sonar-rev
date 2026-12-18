@@ -42,7 +42,7 @@ make prove                      # all of the above
 | `tools/sonar_udp.rs` | Zero-allocation fixed-ring UDP hydrophone/geophone array receiver with CRC, token, replay, length and bounds rejection plus bit-exact rollback. |
 | `tools/mesh_witness.rs` | Pure-Rust mutual SHA-256 witness, seam-continuity check and single-bit tamper test for the two mesh shards. |
 | `tools/verilog_export/` | Structural Verilog emitter (`1 assign` per gate), gate-level simulator and thermodynamic Landauer certificate generator. |
-| `demo/render.rs` | Pure-Rust raw RGB renderer piped to `ffmpeg` for `demo/sonar_rtm_showcase.mp4`. |
+| `demo/render.rs`, `demo/gfx.rs`, `demo/scenes.rs` | Pure-Rust raw RGB renderer (5x7 bitmap font, antialiased rings and glows, live 2D wavefield solver, precomputed velocity-model textures and cost-curve plots) piped to `ffmpeg` for `demo/sonar_rtm_showcase.mp4`. |
 | `tests/prove_*.sh` | Fail-closed harnesses for every proof gate. |
 
 ## Measured receipts
@@ -121,10 +121,11 @@ UDP:     fixed ring frame_len 148, ring_cap 64, token 0x534E4852,
          crc/token/replay/short/bounds/header rejected 1 each,
          feedback_ticks 8, rollback_bit_exact 1
 
-Demo:    demo/sonar_rtm_showcase.mp4, 1920x1080 H.264, 30 fps, 24 s,
-         720 frames, 19,650,528 bytes; scenes: hidden-void wave scatter,
-         skull/salt-dome phase aberration, FWI revtrain sharpening,
-         reverse-time snap with MAX|DELTA| = 0.000000
+Demo:    demo/sonar_rtm_showcase.mp4, 1920x1080 H.264 high profile CRF 16, 30 fps, 30 s,
+         900 frames; four 7.5 s scenes: live reversible wavefield scatter,
+         skull/salt-dome phase aberration with live phase/coherence/peak readouts,
+         FWI revtrain blur-to-blocky inversion with objective cost curve,
+         exact reverse-time rewind with MAX DELTA = 0.000000
 ```
 
 ## Theoretical grounding
@@ -138,12 +139,12 @@ Demo:    demo/sonar_rtm_showcase.mp4, 1920x1080 H.264, 30 fps, 24 s,
 
 ## Demo
 
-`demo/sonar_rtm_showcase.mp4` is a dark 1080p30 H.264 MP4 rendered from pure Rust framing code with four 6-second scenes:
+`demo/sonar_rtm_showcase.mp4` is a dark 1080p30 H.264 MP4 rendered from pure Rust framing code with four 7.5-second scenes, fade transitions, a title/scene/timecode chrome and a live segmented timeline:
 
-1. **VOID SCATTER** — concentric 3D acoustic wavefronts scatter from a hidden void and localize it at centroid `(2,5,6)`.
-2. **ABERRATOR** — wavefronts pass through skewed skull-bone and salt-dome layers while 12 receiver tabs adapt in a closed angular-coherence loop.
-3. **FWI REVTRAIN** — a blurred blind-start image sharpens into blocky faulted impedance boundaries as softDTW cost falls and SALC crosstalk is suppressed.
-4. **REVERSE SNAP** — wavefront rings collapse backward in time onto the sharp hidden object with receipt `MAX|DELTA| = 0.000000`.
+1. **VOID SCATTER** — a live 2D staggered-grid wavefield radiates from a source and scatters off a hidden void while energy, reciprocity and step receipts update.
+2. **ABERRATION** — wavefronts pass through a skewed skull-bone band and salt-dome lens; the focal spot sharpens as phase error falls `96 -> 0`, coherence rises `232 -> 1000` and focal peak rises `260 -> 620`.
+3. **FWI REVTRAIN** — a blurred blind-start velocity model sharpens into blocky faulted impedance layers while the objective cost curve falls `180 -> 12` and the live marker tracks the descent.
+4. **REWIND** — the wavefield plays forward, then rewinds tick-for-tick back to the start with status readouts `MAX DELTA = 0.000000` and `STATE RECOVERED`.
 
 ## License
 
