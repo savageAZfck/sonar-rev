@@ -126,6 +126,12 @@ Demo:    demo/sonar_rtm_showcase.mp4, 1920x1080 H.264 high profile CRF 16, 30 fp
          skull/salt-dome phase aberration with live phase/coherence/peak readouts,
          FWI revtrain blur-to-blocky inversion with objective cost curve,
          exact reverse-time rewind with MAX DELTA = 0.000000
+
+Demo HQ: demo/sonar_rtm_showcase_4k60.mp4, 3840x2160 H.264 High CRF 15, 60 fps, 40 s,
+         2400 frames; AAC LC 48 kHz stereo procedural soundtrack; six chapters
+         (intro, reversible wave, RTM aberration, FWI revtrain, exact rewind, outro);
+         CoreText typography, analytically antialiased primitives, precomputed
+         512-snapshot wavefield and FWI velocity models (`make demo_hq`)
 ```
 
 ## Theoretical grounding

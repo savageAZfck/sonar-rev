@@ -8,7 +8,7 @@ endif
 
 .PHONY: all build gen demo prove prove_wave prove_rtm prove_fwi_revtrain \
         prove_enc_survey prove_wave_mesh prove_ane_latency prove_verilog \
-        prove_demo clean
+        prove_demo demo_hq clean
 
 all: prove
 
@@ -29,6 +29,11 @@ demo: build
 	mkdir -p demo
 	FFMPEG="$(FFMPEG)" ./build/render demo/sonar_rtm_showcase.mp4
 	@if [ -n "$(FFMPEG)" ]; then FFMPEG="$(FFMPEG)" bash tests/prove_demo.sh; else echo "ffmpeg not found; set FFMPEG"; exit 1; fi
+
+demo_hq: build
+	@if [ ! -f demo/fonts/display.bin ]; then swift demo/gen_font_atlas.swift demo/fonts; fi
+	rustc -O --edition 2021 demo/render_hq.rs -o build/render_hq
+	FFMPEG="$(FFMPEG)" ./build/render_hq demo/sonar_rtm_showcase_4k60.mp4
 
 prove_wave: build
 	COYOTE="$(COYOTE)" bash tests/prove_wave.sh
